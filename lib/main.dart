@@ -28,12 +28,12 @@ class ArchPcccApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
         scaffoldBackgroundColor: const Color(0xFF101318),
-        cardTheme: CardThemeData(
+        cardTheme: CardTheme(
           color: const Color(0xFF191E26),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
-            side: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+            side: BorderSide(color: Colors.white.withOpacity(0.08)),
           ),
         ),
       ),
@@ -489,7 +489,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                     ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String>(
-                      initialValue: selectedCat,
+                      value: selectedCat,
                       decoration: const InputDecoration(
                         labelText: 'Loại tài liệu',
                         border: OutlineInputBorder(),
@@ -613,7 +613,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: DropdownButtonFormField<String>(
-                      initialValue: _selectedScope,
+                      value: _selectedScope,
                       isDense: true,
                       decoration: InputDecoration(
                         contentPadding: const EdgeInsets.symmetric(
@@ -710,7 +710,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                       children: [
                         Icon(Icons.local_fire_department_outlined,
                             size: 56,
-                            color: Colors.orangeAccent.withValues(alpha: 0.8)),
+                            color: Colors.orangeAccent.withOpacity(0.8)),
                         const SizedBox(height: 12),
                         const Text(
                           'Nhập câu hỏi để tra cứu quy chuẩn, tiêu chuẩn',
@@ -801,7 +801,7 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
-                    color: Colors.orange.withValues(alpha: 0.18),
+                    color: Colors.orange.withOpacity(0.18),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Text(
@@ -846,11 +846,11 @@ class _MainHomeScreenState extends State<MainHomeScreen> {
               width: double.infinity,
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.25),
+                color: Colors.black.withOpacity(0.25),
                 borderRadius: BorderRadius.circular(8),
                 border: Border(
                   left: BorderSide(
-                    color: Colors.orangeAccent.withValues(alpha: 0.8),
+                    color: Colors.orangeAccent.withOpacity(0.8),
                     width: 3,
                   ),
                 ),
