@@ -1,0 +1,45 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.3'
+          channel: 'stable'
+
+      - name: Generate Android project structure
+        run: |
+          mkdir -p /tmp/app_build
+          flutter create --org com.arch.pccc --project-name pccc_arch_lookup /tmp/app_build
+          cp pubspec.yaml /tmp/app_build/pubspec.yaml
+          cp -r lib/* /tmp/app_build/lib/
+
+      - name: Build Release APK
+        working-directory: /tmp/app_build
+        run: |
+          flutter pub get
+          flutter build apk --release
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PCCC-KienTruc-Lookup-APK
+          path: /tmp/app_build/build/app/outputs/flutter-apk/app-release.apk
